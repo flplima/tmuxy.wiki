@@ -10,21 +10,27 @@ The built-in themes are:
 | ----------- | ---------------- |
 | Default     | `default.css`    |
 | Catppuccin  | `catppuccin.css` |
+| Charmmy     | `charmmy.css`    |
 | Dracula     | `dracula.css`    |
 | Fallout     | `fallout.css`    |
 | Gruvbox     | `gruvbox.css`    |
+| Lisa        | `lisa.css`       |
 | Nord        | `nord.css`       |
 | Solarized   | `solarized.css`  |
 | Tokyo Night | `tokyonight.css` |
 
-Each one has a dark and a light face. The mode choices are **Dark Mode**, **Light Mode** and **System**, which follows your operating system. A mode a theme has no palette for is greyed out.
+Every built-in but Charmmy and Lisa draws its chrome by the same rules, from its own palette: the panes on the palette's background, the chrome a step off it, each pane header a step off the pane, the active pane's header tinted with the accent and its outline the accent stepped back toward the pane. Inactive titles are the palette's comment tone, every text at 4.5:1 or more.
+
+Each one has a dark and a light face. The mode choices are **Dark Mode**, **Light Mode** and **Auto**. A mode a theme has no palette for is greyed out.
+
+**Auto** is the default. It draws the mode the theme says it prefers, and follows your operating system when the theme does not say. Charmmy and Lisa prefer light; every other built-in theme prefers dark.
 
 To pin a choice in your config:
 
 ```bash
 # In ~/.config/tmuxy/tmuxy.conf
 set -g @tmuxy-theme nord
-# dark, light or auto
+# dark, light or auto (the theme's default, else your OS)
 set -g @tmuxy-theme-mode auto
 ```
 
@@ -56,6 +62,16 @@ A theme declares a palette per mode:
 }
 ```
 
+It can also say which mode **Auto** draws, `dark` or `light`, in a plain `:root` block:
+
+```css
+:root {
+  --theme-default-mode: light;
+}
+```
+
+Without it, Auto follows your operating system. A copy of a built-in keeps its default until you change or delete that line.
+
 ## Change one thing without a theme
 
 There are two ways. Pick the first that fits.
@@ -84,18 +100,19 @@ The `--*` variables are a stable contract. Class names are not, and a release ca
 
 Copy any built-in theme to see the whole list.
 
-| Group       | Variables                                                                                                                                                                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Terminal    | `--term-background`, `--term-foreground`, and the 16 ANSI colours: `--term-black`, `--term-red`, `--term-green`, `--term-yellow`, `--term-blue`, `--term-magenta`, `--term-cyan`, `--term-white`, and each with a `bright-` name (`--term-bright-red`) |
-| Surfaces    | `--bg-black`, `--bg-dark`, `--bg-dark-alt`, `--bg-medium`, `--bg-highlight`, `--bg-highlight-alt`, `--bg-elevated-alt`                                                                                                                                 |
-| Text        | `--text-primary`, `--text-secondary`, `--text-muted`, `--text-dimmed`, `--text-subtle`, `--text-quiet`, `--text-dark`                                                                                                                                  |
-| Borders     | `--border-light`, `--border-medium`                                                                                                                                                                                                                    |
-| Accents     | `--accent-blue-light`, `--accent-green`, `--accent-orange`, `--theme-accent`                                                                                                                                                                           |
-| Links       | `--link-color`, `--link-hover`, `--link-active`                                                                                                                                                                                                        |
-| Errors      | `--error-color`, `--error-light`                                                                                                                                                                                                                       |
-| Cursor      | `--cursor-bg`, `--cursor-text`, `--cursor-inactive`                                                                                                                                                                                                    |
-| Pane header | `--pane-header-text-active`, `--pane-header-text-inactive`                                                                                                                                                                                             |
-| Status line | `--tmux-status-bg`                                                                                                                                                                                                                                     |
+| Group       | Variables                                                                                                                                                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Terminal    | `--term-background`, `--term-foreground`, and the 16 ANSI colours: `--term-black`, `--term-red`, `--term-green`, `--term-yellow`, `--term-blue`, `--term-magenta`, `--term-cyan`, `--term-white`, and each with a `bright-` name (`--term-bright-red`)                                                 |
+| Surfaces    | `--bg-black`, `--bg-dark`, `--bg-dark-alt`, `--bg-medium`, `--bg-highlight`, `--bg-highlight-alt`, `--bg-elevated-alt`                                                                                                                                                                                 |
+| Text        | `--text-primary`, `--text-secondary`, `--text-muted`, `--text-dimmed`, `--text-subtle`, `--text-quiet`, `--text-dark`                                                                                                                                                                                  |
+| Borders     | `--border-light`, `--border-medium`                                                                                                                                                                                                                                                                    |
+| Accents     | `--accent-blue-light`, `--accent-green`, `--accent-orange`, `--theme-accent`                                                                                                                                                                                                                           |
+| Links       | `--link-color`, `--link-hover`, `--link-active`                                                                                                                                                                                                                                                        |
+| Errors      | `--error-color`, `--error-light`                                                                                                                                                                                                                                                                       |
+| Cursor      | `--cursor-bg`, `--cursor-text`, `--cursor-inactive`                                                                                                                                                                                                                                                    |
+| Pane header | `--pane-header-text-active`, `--pane-header-text-inactive`, `--pane-header-bg`, `--pane-header-bg-active`, `--pane-header-accent`, `--pane-focus-border` (the active pane's outline)                                                                                                                   |
+| Status line | `--tmux-status-bg`                                                                                                                                                                                                                                                                                     |
+| Shapes      | `--window-bg-image`, `--pane-inset`, `--pane-radius`, `--pane-shadow`, `--pane-bg-image`, `--pane-header-bg`, `--tab-radius`, `--tab-bg-active`, `--status-bg-image` and the rest in [the plugin API](https://github.com/flplima/tmuxy/blob/main/docs/PLUGIN-API.md#themes). Charmmy and Lisa use them |
 
 ## Text size
 
