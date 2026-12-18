@@ -54,7 +54,7 @@ tmuxy session new --json
 | 5    | Sent, but what was waited for after it did not happen (`pane send --wait`) |
 | 130  | Interrupted                                                                |
 
-`pane run --wait` and `pane wait` exit with the program's own status instead.
+`pane run --wait` and `pane wait` exit with the program's own status instead. A program a signal ended (a crash, `kill -9`) answers 128 plus the signal's number, as a shell does.
 
 ## Wait, don't poll
 
@@ -154,7 +154,7 @@ tmuxy pane capture %3 --format html > screen.html
 tmuxy pane float --width 100 --height 25 htop
 ```
 
-Without `--detach`, a float with a command waits for it and prints its output. Add `--detach` to get the float's pane id back at once. Other options: `--left`, `--right`, `--top`, `--bottom` for a drawer, `--bg dim|blur|none`, `--hide-header`.
+Without `--detach`, a float with a command waits for it, prints its output and exits with its status, so `FILE=$(tmuxy pane float fzf) && nvim "$FILE"` opens nothing when fzf is cancelled. Add `--detach` to get the float's pane id back at once. Other options: `--left`, `--right`, `--top`, `--bottom` for a drawer, `--bg dim|blur|none`, `--hide-header`.
 
 ### Save a session
 
